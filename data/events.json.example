@@ -1,0 +1,102 @@
+[
+  {
+    "event_id": "abc123def456...",
+    "canonical_title": "Ayar Labs Announces Co-Packaged Optics Breakthrough",
+    "created_at": "2026-03-01T12:00:00Z",
+    "updated_at": "2026-03-01T14:30:00Z",
+    "importance_score": 85,
+    "topics": [
+      "cpo",
+      "optical-interconnect",
+      "silicon-photonics"
+    ],
+    "entities": [
+      "Ayar Labs"
+    ],
+    "summary_bullets": [
+      "Ayar Labs achieves breakthrough in co-packaged optics integration",
+      "New technology enables higher density interconnects for AI datacenters",
+      "Company demonstrates proof-of-concept with industry partners"
+    ],
+    "why_it_matters": [
+      "Advances the state of optical interconnect for AI/ML infrastructure",
+      "Could enable next-generation datacenter architectures with improved power efficiency"
+    ],
+    "sources": [
+      {
+        "url": "https://news.example.com/ayar-cpo-breakthrough",
+        "source_name": "TechNews Daily",
+        "title": "Ayar Labs Breaks Through in Co-Packaged Optics",
+        "published_at": "2026-03-01T10:00:00Z",
+        "retrieved_at": "2026-03-01T12:15:00Z"
+      },
+      {
+        "url": "https://industrialnews.example.com/optical-interconnect-news",
+        "source_name": "Semiconductor Industry News",
+        "title": "Optical Interconnect Advances from Ayar Labs",
+        "published_at": "2026-03-01T11:00:00Z",
+        "retrieved_at": "2026-03-01T13:00:00Z"
+      }
+    ],
+    "signature": {
+      "normalized_title_tokens": [
+        "ayar",
+        "labs",
+        "announces",
+        "co-packaged",
+        "optics",
+        "breakthrough"
+      ],
+      "entity_set": [
+        "Ayar Labs"
+      ]
+    }
+  },
+  {
+    "event_id": "xyz789uvw012...",
+    "canonical_title": "NVIDIA and Broadcom Partner on Optical Interconnect",
+    "created_at": "2026-02-28T16:00:00Z",
+    "updated_at": "2026-03-01T08:00:00Z",
+    "importance_score": 72,
+    "topics": [
+      "optical-interconnect",
+      "partnership",
+      "datacenter"
+    ],
+    "entities": [
+      "NVIDIA",
+      "Broadcom"
+    ],
+    "summary_bullets": [
+      "NVIDIA and Broadcom announce strategic partnership on optical interconnect",
+      "Partnership focuses on datacenter-scale interconnect solutions",
+      "First products expected in 2026-2027 timeframe"
+    ],
+    "why_it_matters": [
+      "Major players signaling commitment to optical interconnect for AI infrastructure",
+      "Competition with emerging startups like Ayar Labs and Lightmatter"
+    ],
+    "sources": [
+      {
+        "url": "https://press.nvidia.com/releases/optical-broadcom",
+        "source_name": "NVIDIA Press Release",
+        "title": "NVIDIA and Broadcom Partner on Optical Interconnect Technology",
+        "published_at": "2026-02-28T14:00:00Z",
+        "retrieved_at": "2026-02-28T16:30:00Z"
+      }
+    ],
+    "signature": {
+      "normalized_title_tokens": [
+        "nvidia",
+        "broadcom",
+        "partner",
+        "optical",
+        "interconnect"
+      ],
+      "entity_set": [
+        "NVIDIA",
+        "Broadcom"
+      ]
+    }
+  }
+]

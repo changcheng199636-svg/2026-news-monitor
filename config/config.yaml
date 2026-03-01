@@ -1,0 +1,122 @@
+# Ayar Labs & CPO News Monitor Configuration
+
+# ============================================
+# RSS Discovery Configuration
+# ============================================
+
+# Google News RSS search queries (for configurable topics)
+rss_queries:
+  - "Ayar Labs"
+  - "co-packaged optics OR CPO"
+  - "optical interconnect AND (datacenter OR AI)"
+  - "silicon photonics"
+  - "photonic chiplet"
+
+# Custom RSS feeds (if any)
+rss_feeds: []
+
+# ============================================
+# Watchlist Configuration
+# ============================================
+
+# Companies to monitor
+watchlist_companies:
+  - Ayar Labs
+  - Lightmatter
+  - Broadcom
+  - NVIDIA
+  - Intel
+  - Ranovus
+  - Molex
+  - Coherent
+  - Furukawa Electric
+  - Cisco Systems
+  - Huawei Technologies
+
+# Technical keywords (used for relevance filtering)
+technical_keywords:
+  - CPO
+  - co-packaged optics
+  - optical interconnect
+  - silicon photonics
+  - photonic interconnect
+  - optical I/O
+  - chiplet
+  - interposer
+  - packaging
+  - OIF
+  - "802.3"
+  - SerDes
+  - micro-ring
+  - laser integration
+  - optical module
+  - high-bandwidth memory
+  - HBM
+
+# ============================================
+# Matching & Deduplication Thresholds
+# ============================================
+
+thresholds:
+  # Jaccard similarity threshold for title token matching
+  jaccard_threshold: 0.5
+  
+  # Minimum company watchlist hits for relevance (primary signal)
+  min_company_hits: 1
+  
+  # Minimum technical keyword hits for relevance (if no company hit)
+  min_keyword_hits: 2
+
+# ============================================
+# Resource Limits
+# ============================================
+
+limits:
+  # Max articles to fetch per RSS source per run
+  max_rss_items_per_run: 30
+  
+  # Max events to include in Google Doc
+  max_events_in_doc: 50
+  
+  # Max length for article snippet sent to LLM (chars)
+  snippet_char_limit: 4000
+  
+  # Days to retain old URL records in seen_urls.json
+  seen_url_retention_days: 180
+
+# ============================================
+# Google Docs Configuration
+# ============================================
+
+# Google Doc ID (get from share link: docs.google.com/document/d/{ID}/edit)
+google_doc_id: "YOUR_GOOGLE_DOC_ID_HERE"
+
+# Timezone for displaying timestamps in the Doc
+timezone_display: "America/Los_Angeles"
+
+# ============================================
+# Optional: LLM Web Search Discovery
+# ============================================
+
+# Enable optional LLM-powered web search (requires web search provider)
+# Default: false (RSS-only mode)
+enable_llm_web_search_discovery: false
+
+# Queries for LLM web search (only used if enabled)
+# These will be passed to LLM provider's search capability
+llm_web_search_queries:
+  - "latest news Ayar Labs"
+  - "CPO co-packaged optics latest 2026"
+  - "optical interconnect AI datacenter news"
+
+# ============================================
+# LLM Provider Configuration
+# ============================================
+
+# Note: The system defaults to OpenAI API via OPENAI_API_KEY env var
+# For alternative providers, modify llm_client.py
+llm:
+  provider: "openai"
+  # Model is controlled by OPENAI_MODEL env var (defaults to gpt-4o-mini)
+  # Can be overridden here if needed
+  model: null

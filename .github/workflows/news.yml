@@ -1,0 +1,60 @@
+name: News Monitor
+
+on:
+  schedule:
+    # Run at specific times: 4 AM, 12 PM, 4 PM, 9 PM PST (UTC equivalents)
+    # 4 AM PST = 12 PM UTC
+    # 12 PM PST = 8 PM UTC (20:00)
+    # 4 PM PST = 12 AM UTC (next day)
+    # 9 PM PST = 5 AM UTC
+    - cron: '0 12,20 * * *'      # 4 PM UTC (12 PM PST) and 8 PM UTC (12 AM PST next)
+    - cron: '0 5 * * *'           # 5 AM UTC (9 PM PST previous day)
+    - cron: '0 0 * * *'           # 12 AM UTC (4 PM PST previous day)
+
+  workflow_dispatch:
+    # Allow manual triggering via GitHub Actions UI
+
+jobs:
+  news-monitor:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # Allow committing changes back to repo
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Configure git
+        run: |
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+
+      - name: Run news monitor
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ secrets.OPENAI_MODEL || 'gpt-4o-mini' }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          python -m news_monitor run
+
+      - name: Commit changes
+        run: |
+          git add -A
+          # Only commit if there are changes
+          if git diff-index --quiet HEAD --; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: update news monitor data [automated]"
+            git push
+          fi

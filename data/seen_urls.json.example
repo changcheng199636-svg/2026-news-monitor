@@ -1,0 +1,16 @@
+{
+  "example_event_hash_1": {
+    "url": "https://news.example.com/article1",
+    "first_seen": "2026-03-01T12:00:00Z",
+    "last_checked": "2026-03-01T14:30:00Z",
+    "extraction_failed": false,
+    "analysis_failed": false
+  },
+  "example_event_hash_2": {
+    "url": "https://news.example.com/article2",
+    "first_seen": "2026-02-28T10:00:00Z",
+    "last_checked": "2026-03-01T14:30:00Z",
+    "extraction_failed": false,
+    "analysis_failed": false
+  }
+}
